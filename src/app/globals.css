@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   LUMEN — cosmic, dreamy, alive. The visual IS the product.
+   ============================================================ */
+
+:root {
+  --void: #06060f;
+  --indigo2: #0a0a1a;
+  --violet2: #1a0a2e;
+  --orb-idea: #4a9eff;
+  --orb-actionable: #22c55e;
+  --orb-question: #eab308;
+  --orb-inspiration: #f59e0b;
+  --orb-decision: #f97316;
+  --orb-pattern: #a855f7;
+  --line: rgba(168, 85, 247, 0.32);
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  background: var(--void);
+  color: rgba(255, 255, 255, 0.92);
+  font-family: var(--font-sans), system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overscroll-behavior: none;
+}
+
+/* The signature deep gradient nebula background */
+.lumen-bg {
+  background:
+    radial-gradient(1200px 800px at 18% 12%, rgba(74, 158, 255, 0.10), transparent 60%),
+    radial-gradient(1000px 760px at 82% 22%, rgba(168, 85, 247, 0.12), transparent 62%),
+    radial-gradient(900px 900px at 50% 92%, rgba(99, 102, 241, 0.10), transparent 60%),
+    linear-gradient(160deg, #0a0a1a 0%, #120a26 45%, #0a0a1a 100%);
+  background-attachment: fixed;
+}
+
+/* Glassmorphism panel */
+.glass {
+  background: rgba(20, 16, 40, 0.55);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 8px 40px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.glass-soft {
+  background: rgba(30, 24, 56, 0.4);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Orb glow utilities — color set via --orb-color CSS var on the element */
+.orb-glow {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--orb-color) 35%, transparent),
+    0 0 22px 2px color-mix(in srgb, var(--orb-color) 45%, transparent),
+    0 0 60px 8px color-mix(in srgb, var(--orb-color) 22%, transparent),
+    inset 0 0 18px color-mix(in srgb, var(--orb-color) 30%, transparent);
+}
+
+.orb-body {
+  background:
+    radial-gradient(120% 120% at 30% 25%,
+      color-mix(in srgb, var(--orb-color) 38%, white 4%) 0%,
+      color-mix(in srgb, var(--orb-color) 20%, #0b0a1c) 55%,
+      rgba(10, 10, 26, 0.92) 100%);
+}
+
+/* Listening aura — pulsing ring around the whole board edge */
+.listening-aura::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 28px;
+  box-shadow: inset 0 0 120px 6px rgba(168, 85, 247, 0.35),
+    inset 0 0 30px 1px rgba(168, 85, 247, 0.5);
+  animation: auraPulse 2.6s ease-in-out infinite;
+  z-index: 5;
+}
+
+@keyframes auraPulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* Subtle gradient text for headlines */
+.text-aurora {
+  background: linear-gradient(110deg, #c4b5fd 0%, #818cf8 30%, #60a5fa 60%, #c084fc 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 8s linear infinite;
+}
+
+/* No scrollbars on the canvas world */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: rgba(168, 85, 247, 0.3); border-radius: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* Range / inputs reset for the dreamy look */
+input, textarea, button { font-family: inherit; }
+
+/* Hide default focus ring, add soft glow */
+:focus-visible {
+  outline: 2px solid rgba(168, 85, 247, 0.6);
+  outline-offset: 2px;
+}
+
+/* Prevent text selection while panning the canvas */
+.no-select { user-select: none; -webkit-user-select: none; }
+
+/* Connection line dash animation */
+.conn-line {
+  stroke: var(--line);
+  stroke-width: 1.2;
+  fill: none;
+  stroke-dasharray: 4 6;
+  animation: dashFlow 12s linear infinite;
+}
+@keyframes dashFlow {
+  to { stroke-dashoffset: -200; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
